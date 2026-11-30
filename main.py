@@ -269,13 +269,20 @@ def run_cycle(dry_run: bool = False, skip_ingest: bool = False) -> int:
 
     # --- 6. Publication du meilleur contenu conforme -----------------------
     published_info: Dict[str, Any] = {"published": False, "reason": "aucun contenu évalué"}
-    eligible = [
-        r
-        for r in results
-        if r["score"].get("compliant") and r["score"]["fitness"] >= PUBLISH_THRESHOLD
-    ]
-    best = max(eligible, key=lambda r: r["score"]["fitness"]) if eligible else None
-    may_publish, throttle_reason = _publication_allowed(db)
+    best = max(
+        (
+            result
+            for result in results
+            if result["score"].get("compliant")
+            and result["score"]["fitness"] >= PUBLISH_THRESHOLD
+        ),
+        key=lambda result: result["score"]["fitness"],
+        default=None,
+    )
+    # Check the publication cadence only when a publication is actually possible.
+    may_publish, throttle_reason = (False, "")
+    if best is not None and not dry_run:
+        may_publish, throttle_reason = _publication_allowed(db)
 
     if best is None:
         reason = (
