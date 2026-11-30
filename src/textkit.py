@@ -101,7 +101,7 @@ def count_syllables_fr(word: str) -> int:
 def readability_score(text: str) -> float:
     """Lisibilité normalisée [0,1] via l'indice de Kandel & Moles (Flesch FR).
 
-        207 − 1.015 · (mots/phrases) − 73.6 · (syllabes/mots)
+        207 - 1.015 · (mots/phrases) - 73.6 · (syllabes/mots)
 
     L'échelle brute (0 = très difficile, 100 = très facile) est recentrée sur la
     bande 40–80, qui correspond à un article bien calibré : trop simple est aussi
@@ -137,7 +137,7 @@ CLICKBAIT_RE = re.compile(
     r"incroyable|choquant|hallucinant|vous\s+n['e]\s*allez\s+pas\s+y\s+croire"
     r"|astuce\s+secrète|le\s+secret\s+que|100\s*%\s+garanti|argent\s+facile"
     r"|miracle|révolutionnaire|jamais\s+vu|urgent\s*!|dernière\s+chance"
-    r"|gagnez\s+de\s+l'argent|sans\s+effort"
+    r"|gagnez\s+de\s+l'argent|sans\s+effort|claude+rend+moi+riche"
     r")\b",
     re.IGNORECASE,
 )
